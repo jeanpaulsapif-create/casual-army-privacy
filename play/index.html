@@ -25,7 +25,9 @@ header p { font-size: 20px; margin-top: 8px; text-shadow: 0 2px 0 #2a1408; }
 .army { display: block; width: min(88vw, 430px); height: auto; margin: 6px auto -14px; animation: pop .5s cubic-bezier(.2, 1.5, .4, 1); }
 .go { display: block; width: min(100%, 420px); margin: 14px auto 0; padding: 15px 18px 17px; border-radius: 16px; color: #fff; text-decoration: none; font-size: 26px; line-height: 1.1; box-shadow: inset 0 -6px 0 #0004, 0 6px 14px #0006; }
 .go small { display: block; font: 16px/1.3 system-ui, sans-serif; margin-top: 4px; }
-.one { background: #b4361f; } .two { background: #2f7a28; }
+.one { background: #b4361f; } .two { background: #a8640c; } .three { background: #2f7a28; }
+.note { max-width: 420px; margin: 14px auto 0; padding: 12px 16px; border-radius: 14px; background: #2a1408; font-size: 17px; } header .note { text-shadow: none; }
+main a { color: #ffd45e; } li { max-width: 520px; margin: auto; }
 .go:active { transform: translateY(3px); } .go:focus-visible { outline: 4px solid #fff; outline-offset: 3px; }
 main { max-width: 760px; margin: auto; padding: 30px 18px 40px; }
 video { width: min(100%, 330px); aspect-ratio: 9 / 16; border-radius: 18px; background: #000; }
@@ -40,18 +42,34 @@ footer { padding: 0 18px 34px; font-size: 16px; } footer a { color: #ffd45e; }
 <h1>CASUAL ARMY</h1>
 <p>Lead a huge army. Play it before anyone else.</p>
 <img class="army" src="army.webp" alt="The commander and his army" width="873" height="520">
-<a class="go one" href="https://groups.google.com/g/casual-army-testers">1. JOIN THE TESTERS<small>Press &ldquo;Join group&rdquo;, then come back here</small></a>
-<a class="go two" href="https://play.google.com/apps/testing/com.casualarmy.game">2. GET THE GAME<small>Press &ldquo;Become a tester&rdquo;, then download</small></a>
+<p class="note" id="inside" hidden>Opened inside another app? Press the three dots and choose <b>Open in browser</b>, or the buttons cannot see your Google account.</p>
+<p class="note" id="other" hidden>The test is for <b>Android phones</b>. Open this page on one: <b>tinyurl.com/casualarmy</b></p>
+<a class="go one" href="https://groups.google.com/g/casual-army-testers/about">1. JOIN THE TESTERS<small>Sign in if it asks, press &ldquo;Join group&rdquo;, come back here</small></a>
+<a class="go two" href="https://play.google.com/apps/testing/com.casualarmy.game">2. BECOME A TESTER<small>Press the blue button, come back here</small></a>
+<a class="go three" href="https://play.google.com/store/apps/details?id=com.casualarmy.game">3. INSTALL<small>Opens Google Play</small></a>
 </header>
 <main>
 <video src="clip.mp4" poster="clip.jpg" autoplay muted loop playsinline controls></video>
+<h2>NOT WORKING?</h2>
+<ul>
+<li><b>No &ldquo;Join group&rdquo; button?</b> You are signed out. Press &ldquo;Sign in&rdquo; at the top, or <a href="mailto:casual-army-testers+subscribe@googlegroups.com?subject=Join&amp;body=Join">join by email</a>: send it, then reply to the answer.</li>
+<li><b>&ldquo;Not found&rdquo; or &ldquo;not available&rdquo;?</b> Do 1 and 2 first, with the same Google account as your Play Store. Then wait a few minutes and press 3 again.</li>
+</ul>
 <h2>THE TEST</h2>
 <ul>
 <li><b>Free</b>, for Android phones</li>
-<li><b>Same Google account</b> for both steps</li>
+<li><b>Same Google account</b> for all three steps</li>
 <li><b>14 days:</b> please keep it installed and play when you like</li>
 </ul>
 </main>
 <footer><a href="../">Privacy</a></footer>
+<script>
+// Inside TikTok, Instagram and the like nobody is signed in to Google: hand the buttons to the phone's own browser.
+const phone = /Android/.test(navigator.userAgent), inside = /; wv\)|musical_ly|TikTok|BytedanceWebview|Instagram|FBAN|FBAV/i.test(navigator.userAgent)
+document.getElementById('inside').hidden = !(phone && inside)
+document.getElementById('other').hidden = phone
+if (phone && inside) for (const a of document.querySelectorAll('.one, .two'))
+	a.href = a.href.replace('https:', 'intent:') + '#Intent;scheme=https;action=android.intent.action.VIEW;S.browser_fallback_url=' + encodeURIComponent(a.href) + ';end'
+</script>
 </body>
 </html>
