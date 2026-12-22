@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Casual Army: play it first</title>
+<meta name="description" content="Lead a huge army. Android testers wanted, free.">
+<meta property="og:title" content="Casual Army: play it first">
+<meta property="og:description" content="Lead a huge army. Android testers wanted, free.">
+<meta property="og:image" content="https://jeanpaulsapif-create.github.io/casual-army-privacy/play/share.jpg">
+<meta name="theme-color" content="#7a3a10">
+<link rel="icon" href="icon.png">
+<style>
+@font-face { font-family: Lilita; src: url(LilitaOne-Regular.ttf); font-display: swap; }
+* { box-sizing: border-box; margin: 0; }
+body { font: 18px/1.45 system-ui, sans-serif; color: #fff4dc; background: #2a1408; text-align: center; overflow-x: hidden; }
+header { position: relative; overflow: hidden; padding: 22px 18px 34px; background: radial-gradient(circle at 50% 38%, #f0a434, #a9561a 48%, #4a220c 100%); }
+header::before { content: ""; position: absolute; left: 50%; top: 38%; width: 240vmax; height: 240vmax; margin: -120vmax; background: repeating-conic-gradient(#ffd77a38 0 9deg, transparent 9deg 18deg); animation: turn 90s linear infinite; }
+header > * { position: relative; }
+@keyframes turn { to { transform: rotate(1turn); } }
+@keyframes pop { from { transform: translateY(40px) scale(.9); opacity: 0; } }
+h1, h2, .go, li b { font-family: Lilita, system-ui, sans-serif; font-weight: 400; }
+h1 { font-size: clamp(46px, 14vw, 92px); line-height: .95; color: #ffd45e; -webkit-text-stroke: 10px #2a1408; paint-order: stroke fill; }
+header p { font-size: 20px; margin-top: 8px; text-shadow: 0 2px 0 #2a1408; }
+.army { display: block; width: min(88vw, 430px); height: auto; margin: 6px auto -14px; animation: pop .5s cubic-bezier(.2, 1.5, .4, 1); }
+.go { display: block; width: min(100%, 420px); margin: 14px auto 0; padding: 15px 18px 17px; border-radius: 16px; color: #fff; text-decoration: none; font-size: 26px; line-height: 1.1; box-shadow: inset 0 -6px 0 #0004, 0 6px 14px #0006; }
+.go small { display: block; font: 16px/1.3 system-ui, sans-serif; margin-top: 4px; }
+.one { background: #b4361f; } .two { background: #2f7a28; }
+.go:active { transform: translateY(3px); } .go:focus-visible { outline: 4px solid #fff; outline-offset: 3px; }
+main { max-width: 760px; margin: auto; padding: 30px 18px 40px; }
+video { width: min(100%, 330px); aspect-ratio: 9 / 16; border-radius: 18px; background: #000; }
+h2 { font-size: 32px; color: #ffd45e; margin: 30px 0 10px; }
+ul { list-style: none; padding: 0; display: grid; gap: 8px; } li b { font-size: 24px; color: #ffd45e; }
+footer { padding: 0 18px 34px; font-size: 16px; } footer a { color: #ffd45e; }
+@media (prefers-reduced-motion: reduce) { header::before, .army { animation: none; } }
+</style>
+</head>
+<body>
+<header>
+<h1>CASUAL ARMY</h1>
+<p>Lead a huge army. Play it before anyone else.</p>
+<img class="army" src="army.webp" alt="The commander and his army" width="873" height="520">
+<a class="go one" href="https://groups.google.com/g/casual-army-testers">1. JOIN THE TESTERS<small>Press &ldquo;Join group&rdquo;, then come back here</small></a>
+<a class="go two" href="https://play.google.com/apps/testing/com.casualarmy.game">2. GET THE GAME<small>Press &ldquo;Become a tester&rdquo;, then download</small></a>
+</header>
+<main>
+<video src="clip.mp4" poster="clip.jpg" autoplay muted loop playsinline controls></video>
+<h2>THE TEST</h2>
+<ul>
+<li><b>Free</b>, for Android phones</li>
+<li><b>Same Google account</b> for both steps</li>
+<li><b>14 days:</b> please keep it installed and play when you like</li>
+</ul>
+</main>
+<footer><a href="../">Privacy</a></footer>
+</body>
+</html>
